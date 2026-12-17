@@ -1,0 +1,80 @@
+name: "Agent Slop Guard"
+description: "Deterministic anti-slop guardrails, context bloat audit, and Roast PR scorecard for AI coding agents."
+author: "dong bai"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  path:
+    description: "Target repository or subdirectory path to scan."
+    required: false
+    default: "."
+  diff-only:
+    description: "Scan only lines changed against base-ref ('true' or 'false')."
+    required: false
+    default: "false"
+  base-ref:
+    description: "Git base ref when diff-only is true (e.g. origin/main)."
+    required: false
+    default: ""
+  roast:
+    description: "Enable 'All Code Is Slop (Except Mine)' Roast Mode ('true' or 'false')."
+    required: false
+    default: "false"
+  lang:
+    description: "Report language ('zh' or 'en')."
+    required: false
+    default: "en"
+  fail-on:
+    description: "Minimum severity that fails the CI check ('none', 'high', 'medium', 'low')."
+    required: false
+    default: "high"
+  max-slop-score:
+    description: "Optional maximum allowed Slop Index (0-100)."
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install agent-slop-guard
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+
+    - name: Run Agent Slop Guard & publish Job Summary
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_DIFF: ${{ inputs.diff-only }}
+        INPUT_BASE: ${{ inputs.base-ref }}
+        INPUT_ROAST: ${{ inputs.roast }}
+        INPUT_LANG: ${{ inputs.lang }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_MAX_SLOP: ${{ inputs.max-slop-score }}
+      run: |
+        set -euo pipefail
+        ARGS=("${INPUT_PATH}" "--lang" "${INPUT_LANG}")
+        if [ "${INPUT_DIFF}" = "true" ]; then
+          ARGS+=("--diff")
+          if [ -n "${INPUT_BASE}" ]; then
+            ARGS+=("--base" "${INPUT_BASE}")
+          fi
+        fi
+        if [ "${INPUT_ROAST}" = "true" ]; then
+          ARGS+=("--roast")
+        fi
+
+        # Write Markdown scorecard into GitHub Actions Job Summary
+        agent-slop-guard scan "${ARGS[@]}" --format markdown >> "${GITHUB_STEP_SUMMARY}"
+
+        GATE_ARGS=("${ARGS[@]}" "--fail-on" "${INPUT_FAIL_ON}")
+        if [ -n "${INPUT_MAX_SLOP}" ]; then
+          GATE_ARGS+=("--max-slop-score" "${INPUT_MAX_SLOP}")
+        fi
+        agent-slop-guard scan "${GATE_ARGS[@]}"

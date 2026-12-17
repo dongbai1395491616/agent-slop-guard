@@ -1,0 +1,9 @@
+# Example configuration for agent-slop-guard (.slopguard.toml)
+max_file_lines = 800
+max_func_lines = 100
+max_nesting_depth = 5
+max_context_bytes = 16384
+max_context_lines = 400
+min_dup_func_lines = 8
+disabled_rules = []
+exclude = ["tests/fixtures/**"]
