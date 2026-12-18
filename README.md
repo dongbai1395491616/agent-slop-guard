@@ -45,6 +45,12 @@
 
 ---
 
+## 🎬 真实终端录屏（Real CLI Demo）
+
+<p align="center">
+  <img src="./docs/assets/demo-terminal.gif" alt="agent-slop-guard 真实终端录屏" width="100%" />
+</p>
+
 ## 🚀 快速上手
 
 ### 1. 安装（单文件零依赖）
@@ -187,6 +193,11 @@ jobs:
 - 本仓库自身在每次 CI 中都会执行自举门禁：`asg scan . --fail-on low --max-slop-score 0`，确保自身 Go 源码持续保持 **100/100 (`S+`)**。
 
 ---
+
+## 📋 变更日志与贡献
+
+- 版本演进与修复记录详见 [CHANGELOG.md](./CHANGELOG.md)
+- 提 Issue / PR 前请参考 [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## 📄 开源协议
 

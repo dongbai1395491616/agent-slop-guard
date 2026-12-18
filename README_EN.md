@@ -37,6 +37,12 @@
 
 ---
 
+## 🎬 Live Terminal Recording
+
+<p align="center">
+  <img src="./docs/assets/demo-terminal.gif" alt="agent-slop-guard Live Terminal Demo" width="100%" />
+</p>
+
 ## 🚀 Quick Start
 
 ```bash
@@ -101,6 +107,11 @@ claude mcp add agent-slop-guard -- asg mcp
 | `ASG010` | `HIGH` | `unsafe-dynamic-exec` | Dynamic `eval()`/`exec()`, `subprocess(..., shell=True)`, or dynamic `exec.Command("sh", "-c", ...)` |
 
 ---
+
+## 📋 Changelog & Contributing
+
+- Release history and fixes: [CHANGELOG.md](./CHANGELOG.md)
+- Contribution checklist: [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## 📄 License
 

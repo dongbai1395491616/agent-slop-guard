@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a false positive, false negative, crash, or MCP/CLI issue
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior or incorrect rule finding.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Paste the minimal code snippet and exact `asg` command.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: asg version & OS
+      placeholder: "e.g. asg 1.0.0, Ubuntu 24.04 / WSL2"
+    validations:
+      required: true

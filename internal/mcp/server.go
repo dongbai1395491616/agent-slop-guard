@@ -24,6 +24,7 @@ var Tools = []map[string]any{
 			"properties": map[string]any{
 				"path":  map[string]any{"type": "string", "description": "Target directory or file path (default '.')"},
 				"roast": map[string]any{"type": "boolean", "description": "Enable witty Roast Mode commentary"},
+				"lang":  map[string]any{"type": "string", "description": "Output language: 'en' or 'zh' (default 'en')"},
 			},
 		},
 	},
@@ -64,7 +65,7 @@ func HandleRequest(req map[string]any) map[string]any {
 		params = map[string]any{}
 	}
 
-	if (!hasID || reqID == nil) && strings.HasPrefix(method, "notifications/") {
+	if !hasID || reqID == nil {
 		return nil
 	}
 
@@ -109,11 +110,15 @@ func handleToolCall(reqID any, params map[string]any) map[string]any {
 	switch name {
 	case "scan_codebase":
 		roast, _ := args["roast"].(bool)
+		lang, _ := args["lang"].(string)
+		if lang != "zh" {
+			lang = "en"
+		}
 		summary, err := engine.ScanWorkspace(target, engine.ScanOptions{})
 		if err != nil {
 			return toolErrorResp(reqID, err.Error())
 		}
-		text = reporter.RenderMarkdown(summary, roast, "en")
+		text = reporter.RenderMarkdown(summary, roast, lang)
 	case "scan_git_diff":
 		baseRef, _ := args["base_ref"].(string)
 		summary, err := engine.ScanWorkspace(target, engine.ScanOptions{DiffOnly: true, BaseRef: baseRef})

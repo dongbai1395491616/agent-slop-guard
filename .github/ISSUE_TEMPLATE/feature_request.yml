@@ -1,0 +1,18 @@
+name: Feature / New Rule Proposal
+description: Propose a new deterministic anti-slop rule, language analyzer, or MCP capability
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Pattern to Catch
+      description: Describe the real-world engineering pattern or workflow need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Deterministic Check
+      description: Explain how it can be verified deterministically with low false-positive rate.
+    validations:
+      required: true
