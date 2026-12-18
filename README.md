@@ -7,12 +7,12 @@
 [![Go 1.23+](https://img.shields.io/badge/Go-1.23%2B-00ADD8.svg)](./go.mod)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Stdlib%20Only)-brightgreen.svg)](./go.mod)
 [![MCP Ready](https://img.shields.io/badge/MCP-Stdio%20Server-8A2BE2.svg)](#3-接入-claude-code--cursor--codex-作为-mcp-server)
-[![Self Score](https://img.shields.io/badge/Self%20Elegance-100%2F100%20(S%2B)-brightgreen.svg)](#设计哲学为什么靠长篇-prompt-治不了-ai-屎山)
+[![Self Score](https://img.shields.io/badge/Self%20Elegance-100%2F100%20(S%2B)-brightgreen.svg)](#设计原则)
 
 **简体中文** | [English](./README_EN.md)
 
 > *“All Code Is Slop (Except Mine).”*
-> 靠在 `AGENTS.md` 里写三千行感叹号“祈祷” AI 别写烂代码，最后只会先造出一座污染注意力窗口的 **上下文屎山**。真正的工程品味必须下沉为 **确定性的代码护栏（Deterministic Guardrails）**。
+> 将工程规范下沉为 **确定性的代码护栏（Deterministic Guardrails）**，通过静态分析与 CI 门禁持续守住代码质量与上下文预算。
 
 `agent-slop-guard`（短命令 `asg`）专为 **Claude Code、OpenAI Codex、Cursor、Windsurf** 等 AI 编程工作流打造：基于 **纯 Go 标准库零依赖**重写，编译为 ~4 MB 静态单文件二进制，内置 **Go 原生 `go/ast` + 纯 Go Python 结构 AST 解析器 + 多语言并发扫描引擎**、`git diff` 增量拦截、`AGENTS.md`/`CLAUDE.md` 上下文瘦身审计、原生 **MCP Server** 以及通过 `//go:embed` 内嵌的 **`SKILL.md` 技能包**，在 AI 生成的意大利面条代码合入主干前把它毫秒级精准拦下。
 
@@ -179,11 +179,11 @@ jobs:
 
 ---
 
-## 💡 设计哲学：为什么靠长篇 Prompt 治不了 AI 屎山？
+## 💡 设计原则
 
 本项目受工程社区关于 **《All Code Is Slop (Except Mine)》** 与严谨 Agent 工程化实践的启发：
 - 减少 AI 生成代码的退化，关键在于建立**确定性的环境反馈闭环**；
-- 每往 `AGENTS.md` 追加一段软性叮嘱，都会稀释所有其他指令的权重；每把它沉淀成一条自动化检查（`asg` 规则、AST 测试、CI 门禁），你的代码库就永久免疫一类坏味道。
+- 将高频规范沉淀为自动化检查（`asg` 规则、AST 测试、CI 门禁），既减少 `AGENTS.md` 的常驻 Token 占用，也为代码库建立可持续的回归防护。
 - 本仓库自身在每次 CI 中都会执行自举门禁：`asg scan . --fail-on low --max-slop-score 0`，确保自身 Go 源码持续保持 **100/100 (`S+`)**。
 
 ---

@@ -12,7 +12,7 @@
 [简体中文](./README.md) | **English**
 
 > *"All Code Is Slop (Except Mine)."*
-> Pleading with coding agents in a 3,000-line `AGENTS.md` just creates **context slop** before the model even reads your code. Real engineering taste belongs in **deterministic guardrails**.
+> Turn recurring engineering standards into **deterministic code guardrails**, keeping both your codebase and agent context files lean.
 
 `agent-slop-guard` (`asg`) is an all-in-one, **zero-dependency Go static binary** quality gate built for **Claude Code, OpenAI Codex, Cursor, Windsurf, and GitHub Actions**. It pairs **native Go `go/ast` analysis**, a **pure-Go Python structural AST engine** (no Python runtime required), concurrent polyglot slop heuristics, `git diff` incremental gating, `AGENTS.md` / `CLAUDE.md` prompt-hygiene auditing, a fast **stdio MCP Server**, and `//go:embed` progressive-disclosure **`SKILL.md` skills**.
 
