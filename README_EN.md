@@ -18,9 +18,17 @@
 
 > Note: The original Python prototype remains preserved at git tag [`v0.1.0`](https://github.com/dongbai1395491616/agent-slop-guard/tree/v0.1.0). Starting with `v1.0.0`, `agent-slop-guard` is written purely in Go.
 
+<p align="center">
+  <img src="./docs/assets/roast-before-after.svg" alt="agent-slop-guard Before vs After Roast Mode Comparison" width="100%" />
+</p>
+
 ---
 
-## ✨ What's Inside
+## ✨ Architecture & What's Inside
+
+<p align="center">
+  <img src="./docs/assets/architecture.svg" alt="agent-slop-guard Zero-Dependency Go Architecture" width="100%" />
+</p>
 
 1. **Dual Compiler-Grade AST + Concurrent Polyglot Slop Detection (`ASG001`–`ASG010`)**: Native Go `go/ast` + pure-Go Python AST + TypeScript / JavaScript / Rust / Java / C / C++ scanning. Catches swallowed exceptions & empty `if err != nil {}`, unfinished stubs, leaked LLM chat narration, cross-file AST structural function clones, `>800`-line god files, unscoped `any` / `# type: ignore` / `//nolint`, debug leaks, and unsafe `eval` / `shell=True` / `exec.Command("sh", "-c", ...)`.
 2. **Agent Context Hygiene Auditor (`ASG009`)**: Flags bloated `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, and `.cursor/rules/*.mdc` files (`>16 KiB` / `>400` lines), verbatim duplicate mandates, and ALL-CAPS prompt begging.
@@ -53,7 +61,11 @@ asg scan --context-only
 asg init-skills --target claude   # or: codex | cursor
 ```
 
-### MCP Server Integration
+### MCP Server & Closed-Loop PR Gate
+
+<p align="center">
+  <img src="./docs/assets/mcp-ci-loop.svg" alt="MCP Self-Check and GitHub Actions PR Gate Loop" width="100%" />
+</p>
 
 ```bash
 claude mcp add agent-slop-guard -- asg mcp

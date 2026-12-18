@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-label="AI Coding Agent Self-Healing MCP and GitHub Actions PR Loop">
+  <defs>
+    <filter id="s2" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="430" rx="18" fill="#F6F7F9"/>
+  <rect x="0.5" y="0.5" width="1119" height="429" rx="18" fill="none" stroke="#E4E7EE"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="sans" font-size="20" font-weight="700" fill="#0F172A">Closed-Loop Anti-Slop Workflow · MCP Self-Check + PR Gate</text>
+  <text x="36" y="64" class="sans" font-size="13" fill="#64748B">AI Coding Agent catches &amp; fixes its own slop via stdio MCP before humans ever open the Pull Request</text>
+
+  <!-- 5-Step Pipeline -->
+  <!-- Step 1 -->
+  <g filter="url(#s2)">
+    <rect x="32" y="92" width="184" height="104" rx="12" fill="#FFFFFF" stroke="#E4E7EE"/>
+  </g>
+  <rect x="46" y="106" width="54" height="20" rx="10" fill="#EFF6FF"/>
+  <text x="73" y="120" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#2563EB">STEP 1</text>
+  <text x="46" y="146" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">Agent Edits Code</text>
+  <text x="46" y="166" class="sans" font-size="11.5" fill="#64748B">Claude / Cursor / Codex</text>
+  <text x="46" y="182" class="sans" font-size="11.5" fill="#64748B">生成改动与 git diff</text>
+
+  <line x1="216" y1="144" x2="244" y2="144" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 2 -->
+  <g filter="url(#s2)">
+    <rect x="250" y="92" width="184" height="104" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.4"/>
+  </g>
+  <rect x="264" y="106" width="54" height="20" rx="10" fill="#EFF6FF"/>
+  <text x="291" y="120" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#2563EB">STEP 2</text>
+  <text x="264" y="146" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">MCP Self-Audit</text>
+  <text x="264" y="166" class="mono" font-size="11" fill="#2563EB">asg mcp → scan_git_diff</text>
+  <text x="264" y="182" class="sans" font-size="11.5" fill="#64748B">零冷启动 · 30ms 出报告</text>
+
+  <line x1="434" y1="144" x2="462" y2="144" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 3 -->
+  <g filter="url(#s2)">
+    <rect x="468" y="92" width="184" height="104" rx="12" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.4"/>
+  </g>
+  <rect x="482" y="106" width="54" height="20" rx="10" fill="#FEF2F2"/>
+  <text x="509" y="120" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#DC2626">STEP 3</text>
+  <text x="482" y="146" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">Slop Intercepted</text>
+  <text x="482" y="166" class="mono" font-size="11" fill="#DC2626">ASG001 · ASG008 命中</text>
+  <text x="482" y="182" class="sans" font-size="11.5" fill="#64748B">返回精确行号与 fix_hint</text>
+
+  <line x1="652" y1="144" x2="680" y2="144" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 4 -->
+  <g filter="url(#s2)">
+    <rect x="686" y="92" width="184" height="104" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+  </g>
+  <rect x="700" y="106" width="54" height="20" rx="10" fill="#FFFBEB"/>
+  <text x="727" y="120" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#D97706">STEP 4</text>
+  <text x="700" y="146" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">Self-Remediation</text>
+  <text x="700" y="166" class="sans" font-size="11.5" fill="#64748B">Agent 按确定性反馈重构</text>
+  <text x="700" y="182" class="sans" font-size="11.5" fill="#64748B">复扫确认 0 Findings</text>
+
+  <line x1="870" y1="144" x2="898" y2="144" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 5 -->
+  <g filter="url(#s2)">
+    <rect x="904" y="92" width="184" height="104" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>
+  </g>
+  <rect x="918" y="106" width="54" height="20" rx="10" fill="#ECFDF5"/>
+  <text x="945" y="120" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#059669">STEP 5</text>
+  <text x="918" y="146" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">PR Gate S+ Pass</text>
+  <text x="918" y="166" class="mono" font-size="11" fill="#059669">100/100 [Grade S+] ✓</text>
+  <text x="918" y="182" class="sans" font-size="11.5" fill="#64748B">GitHub Job Summary 绿勾</text>
+
+  <!-- Bottom Preview Cards -->
+  <!-- Left: MCP JSON-RPC Preview -->
+  <g filter="url(#s2)">
+    <rect x="32" y="220" width="516" height="182" rx="12" fill="#FFFFFF" stroke="#E4E7EE"/>
+  </g>
+  <text x="50" y="246" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">Native MCP Tool Call (JSON-RPC 2.0 over stdio)</text>
+  <rect x="50" y="258" width="480" height="128" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <text x="64" y="280" class="mono" font-size="11.5" fill="#64748B">// Claude Code / Cursor / Codex invokes local `asg mcp`</text>
+  <text x="64" y="300" class="mono" font-size="11.5" fill="#2563EB">→ {"method": "tools/call", "params": {"name": "scan_git_diff"}}</text>
+  <text x="64" y="324" class="mono" font-size="11.5" fill="#059669">← {"result": {"isError": false, "content": [{"type": "text",</text>
+  <text x="64" y="344" class="mono" font-size="11.5" fill="#0F172A">   "text": "## Agent Slop Guard Report\n- Elegance: 100/100 (S+)</text>
+  <text x="64" y="364" class="mono" font-size="11.5" fill="#0F172A">            \n- Zero AI slop patterns detected."}]}}</text>
+
+  <!-- Right: GitHub Actions PR Job Summary Preview -->
+  <g filter="url(#s2)">
+    <rect x="572" y="220" width="516" height="182" rx="12" fill="#FFFFFF" stroke="#E4E7EE"/>
+  </g>
+  <text x="590" y="246" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">GitHub Actions PR Gate &amp; Job Summary</text>
+  <rect x="590" y="258" width="480" height="128" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="606" y="282" class="sans" font-size="13" font-weight="700" fill="#047857">✓ Agent Slop Guard Quality Gate — Passed</text>
+  <text x="606" y="305" class="mono" font-size="11.5" fill="#065F46">Elegance Score: 100/100 (Grade S+) | Slop Index: 0/100</text>
+  <text x="606" y="325" class="mono" font-size="11.5" fill="#065F46">Findings: 0 (0 high, 0 medium, 0 low) | SARIF 2.1.0 ready</text>
+  <text x="606" y="348" class="sans" font-size="12" font-weight="600" fill="#047857">Verdict: All Code Is Slop — Except Yours! Chef's kiss.</text>
+  <text x="606" y="370" class="mono" font-size="10.5" fill="#059669">uses: dongbai1395491616/agent-slop-guard@v1.0.0</text>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="agent-slop-guard Roast Mode Before and After Comparison">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Soft Alabaster Canvas (looks crisp in both GitHub Light & Dark Mode) -->
+  <rect x="0" y="0" width="1120" height="620" rx="18" fill="#F6F7F9"/>
+  <rect x="0.5" y="0.5" width="1119" height="619" rx="18" fill="none" stroke="#E4E7EE"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="sans" font-size="20" font-weight="700" fill="#0F172A">agent-slop-guard (asg) · Real Terminal Roast Comparison</text>
+  <text x="36" y="64" class="sans" font-size="13" fill="#64748B">Deterministic Go + Pure-Go Python AST + Polyglot Guardrails · Before vs After Cleanup</text>
+  <rect x="932" y="24" width="152" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="1008" y="42" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#2563EB">Go v1.0.0 · 30ms</text>
+
+  <!-- LEFT WINDOW: BEFORE (Grade F) -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="88" width="520" height="500" rx="14" fill="#FFFFFF" stroke="#E4E7EE"/>
+  </g>
+  <path d="M 32 102 Q 32 88 46 88 L 538 88 Q 552 88 552 102 L 552 126 L 32 126 Z" fill="#F1F4F8"/>
+  <line x1="32" y1="126" x2="552" y2="126" stroke="#E4E7EE"/>
+  <circle cx="54" cy="107" r="5.5" fill="#F87171"/>
+  <circle cx="72" cy="107" r="5.5" fill="#FBBF24"/>
+  <circle cx="90" cy="107" r="5.5" fill="#34D399"/>
+  <text x="112" y="111" class="mono" font-size="12" font-weight="600" fill="#334155">$ asg roast ./demo-slop --lang zh</text>
+  <rect x="468" y="96" width="70" height="22" rx="11" fill="#FEF2F2"/>
+  <text x="503" y="111" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#DC2626">BEFORE</text>
+
+  <!-- Before Score Banner -->
+  <rect x="48" y="142" width="488" height="92" rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="64" y="168" class="mono" font-size="15" font-weight="700" fill="#DC2626">Elegance: 0/100  [Grade F]  Slop Index: 100/100</text>
+  <text x="64" y="191" class="mono" font-size="11.5" fill="#7F1D1D">Scanned: 3 files (39 lines) · Findings: 12 (High: 6, Med: 5, Low: 1)</text>
+  <text x="64" y="216" class="sans" font-size="12.5" font-weight="700" fill="#991B1B">【史诗级赛博屎山遗址】建议直接围起来立碑申遗！</text>
+
+  <!-- Before Finding Cards -->
+  <!-- Row 1 -->
+  <rect x="48" y="248" width="488" height="58" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <rect x="58" y="258" width="60" height="20" rx="6" fill="#FEF2F2"/>
+  <text x="88" y="272" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#DC2626">ASG001</text>
+  <text x="128" y="272" class="mono" font-size="11.5" font-weight="600" fill="#0F172A">handler.py:7 · api.ts:7 (swallowed-exception)</text>
+  <text x="58" y="294" class="sans" font-size="11.5" fill="#475569">把报错直接塞进地毯底下，线上炸了连个响儿都听不见。</text>
+
+  <!-- Row 2 -->
+  <rect x="48" y="314" width="488" height="58" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <rect x="58" y="324" width="60" height="20" rx="6" fill="#FEF2F2"/>
+  <text x="88" y="338" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#DC2626">ASG010</text>
+  <text x="128" y="338" class="mono" font-size="11.5" font-weight="600" fill="#0F172A">handler.py:6 · subprocess.run(cmd, shell=True)</text>
+  <text x="58" y="360" class="sans" font-size="11.5" fill="#475569">直接 eval / shell=True 一把梭，黑客看了都要给你磕一个。</text>
+
+  <!-- Row 3 -->
+  <rect x="48" y="380" width="488" height="58" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <rect x="58" y="390" width="60" height="20" rx="6" fill="#FEF2F2"/>
+  <text x="88" y="404" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#DC2626">ASG002</text>
+  <text x="128" y="404" class="mono" font-size="11.5" font-weight="600" fill="#0F172A">api.ts:6 · // ... rest of implementation</text>
+  <text x="58" y="426" class="sans" font-size="11.5" fill="#475569">“此处省略一万字实现”都敢直接提交？Agent 摸鱼你也跟着摸？</text>
+
+  <!-- Row 4 -->
+  <rect x="48" y="446" width="488" height="58" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <rect x="58" y="456" width="60" height="20" rx="6" fill="#FFFBEB"/>
+  <text x="88" y="470" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#D97706">ASG008</text>
+  <text x="128" y="470" class="mono" font-size="11.5" font-weight="600" fill="#0F172A">handler.py:14 == checkout.py:1 (AST Clone)</text>
+  <text x="58" y="492" class="sans" font-size="11.5" fill="#475569">AI 不看上下文又原地重造了一模一样的轮子，改 Bug 记得改两处。</text>
+
+  <!-- Row 5 -->
+  <rect x="48" y="512" width="488" height="58" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <rect x="58" y="522" width="60" height="20" rx="6" fill="#FFFBEB"/>
+  <text x="88" y="536" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#D97706">ASG003</text>
+  <text x="128" y="536" class="mono" font-size="11.5" font-weight="600" fill="#0F172A">api.ts:1 · // As an AI language model...</text>
+  <text x="58" y="558" class="sans" font-size="11.5" fill="#475569">注释里满屏聊天旁白，生怕别人不知道你是 Ctrl+C/V 侠。</text>
+
+  <!-- RIGHT WINDOW: AFTER (Grade S+) -->
+  <g filter="url(#cardShadow)">
+    <rect x="572" y="88" width="516" height="500" rx="14" fill="#FFFFFF" stroke="#E4E7EE"/>
+  </g>
+  <path d="M 572 102 Q 572 88 586 88 L 1074 88 Q 1088 88 1088 102 L 1088 126 L 572 126 Z" fill="#F1F4F8"/>
+  <line x1="572" y1="126" x2="1088" y2="126" stroke="#E4E7EE"/>
+  <circle cx="594" cy="107" r="5.5" fill="#F87171"/>
+  <circle cx="612" cy="107" r="5.5" fill="#FBBF24"/>
+  <circle cx="630" cy="107" r="5.5" fill="#34D399"/>
+  <text x="652" y="111" class="mono" font-size="12" font-weight="600" fill="#334155">$ asg scan . --roast --fail-on low</text>
+  <rect x="1008" y="96" width="66" height="22" rx="11" fill="#ECFDF5"/>
+  <text x="1041" y="111" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#059669">AFTER</text>
+
+  <!-- After Score Banner -->
+  <rect x="588" y="142" width="484" height="104" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="604" y="170" class="mono" font-size="16" font-weight="700" fill="#059669">Elegance: 100/100  [Grade S+]  Slop: 0/100</text>
+  <text x="604" y="194" class="mono" font-size="11.5" fill="#065F46">Scanned: 28 files (4,670 lines, 1 context doc) · 30ms</text>
+  <text x="604" y="216" class="sans" font-size="12.5" font-weight="700" fill="#047857">【全天下代码皆屎山，唯独阁下这仓确实优雅】</text>
+  <text x="604" y="235" class="sans" font-size="11.5" fill="#065F46">All Code Is Slop — Except Yours! Zero detectable agent slop.</text>
+
+  <!-- Clean Verification Checklist -->
+  <text x="588" y="276" class="sans" font-size="13" font-weight="700" fill="#0F172A">Deterministic Guardrail Verification Passed</text>
+
+  <rect x="588" y="290" width="484" height="48" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <circle cx="608" cy="314" r="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="608" y="318" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#059669">✓</text>
+  <text x="628" y="311" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">ASG001 &amp; ASG010 · Error Handling &amp; Exec Safety</text>
+  <text x="628" y="328" class="mono" font-size="11" fill="#64748B">0 swallowed catches · 0 unsafe eval / shell=True / sh -c</text>
+
+  <rect x="588" y="346" width="484" height="48" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <circle cx="608" cy="370" r="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="608" y="374" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#059669">✓</text>
+  <text x="628" y="367" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">ASG002 &amp; ASG008 · Zero Stubs &amp; Structural Clones</text>
+  <text x="628" y="384" class="mono" font-size="11" fill="#64748B">All Go &amp; Python AST function hashes unique across repo</text>
+
+  <rect x="588" y="402" width="484" height="48" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <circle cx="608" cy="426" r="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="608" y="430" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#059669">✓</text>
+  <text x="628" y="423" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">ASG004 &amp; ASG005 · Modularity &amp; Nesting Budget</text>
+  <text x="628" y="440" class="mono" font-size="11" fill="#64748B">Every file &lt; 800 lines · every function &lt; 100 lines, depth &lt;= 5</text>
+
+  <rect x="588" y="458" width="484" height="48" rx="8" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <circle cx="608" cy="482" r="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="608" y="486" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#059669">✓</text>
+  <text x="628" y="479" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">ASG009 · Context Hygiene (AGENTS.md)</text>
+  <text x="628" y="496" class="mono" font-size="11" fill="#64748B">Lean root file (&lt; 16 KiB) · 4 on-demand skills/*/SKILL.md</text>
+
+  <!-- Exit Status Footer -->
+  <rect x="588" y="520" width="484" height="48" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="606" y="542" class="mono" font-size="12" font-weight="700" fill="#1D4ED8">CI Gate: --fail-on low --max-slop-score 0</text>
+  <text x="606" y="559" class="mono" font-size="11" fill="#3B82F6">Exit Code: 0  ·  Ready for autonomous merge / PR approval</text>
+</svg>

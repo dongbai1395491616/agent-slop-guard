@@ -18,18 +18,17 @@
 
 > 注：早期 Python 原型版本已永久保留在 [`v0.1.0`](https://github.com/dongbai1395491616/agent-slop-guard/tree/v0.1.0) 标签中；`v1.0.0+` 全面升级为 Go 单文件静态二进制实现。
 
+<p align="center">
+  <img src="./docs/assets/roast-before-after.svg" alt="agent-slop-guard Before vs After Roast Mode Comparison" width="100%" />
+</p>
+
 ---
 
 ## ✨ 四合一核心能力
 
-```mermaid
-flowchart LR
-    A["Coding Agent (Claude / Codex / Cursor)"] -->|"MCP stdio 自检"| B["agent-slop-guard (asg · Go 单文件)"]
-    A -->|"按需渐进加载"| C["4 个内嵌高信噪比 SKILL.md"]
-    D["Git Diff / PR"] -->|"GitHub Action 门禁"| B
-    B --> E["🛡️ 专业 CI 报告 / SARIF 2.1.0"]
-    B --> F["🔥 --roast 毒舌架构师屎山体检卡"]
-```
+<p align="center">
+  <img src="./docs/assets/architecture.svg" alt="agent-slop-guard Zero-Dependency Go Architecture" width="100%" />
+</p>
 
 1. **双编译器级 AST + 多语言 Goroutine 并发猎杀（`ASG001`–`ASG010`）**
    - 专抓 **AI 最爱生成的高危工程坏味道**：静默吞异常（空 `except` / `catch` / `if err != nil {}` / 静默 `recover()`）、偷懒半成品占位符（`pass` / `NotImplementedError` / `panic("TODO")` / `// ... rest of implementation`）、复制粘贴对话旁白（`# Here we import...`）、AST 结构级重复造轮子克隆函数、>800 行上帝文件、裸 `any` / `# type: ignore` / `//nolint`、遗留调试断点以及高危 `eval` / `shell=True` / `exec.Command("sh", "-c", ...)`。
@@ -84,6 +83,10 @@ asg scan --context-only
 # 导出 GitHub Code Scanning 兼容的 SARIF 2.1.0 报告
 asg scan . --format sarif > results.sarif
 ```
+
+<p align="center">
+  <img src="./docs/assets/mcp-ci-loop.svg" alt="MCP Self-Check and GitHub Actions PR Gate Loop" width="100%" />
+</p>
 
 ### 3. 接入 Claude Code / Cursor / Codex 作为 MCP Server
 
