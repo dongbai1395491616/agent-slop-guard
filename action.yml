@@ -1,5 +1,5 @@
 name: "Agent Slop Guard"
-description: "Deterministic anti-slop guardrails, context bloat audit, and Roast PR scorecard for AI coding agents."
+description: "Zero-dependency Go anti-slop guardrails, context bloat audit, and Roast PR scorecard for AI coding agents."
 author: "dong bai"
 branding:
   icon: "shield"
@@ -38,14 +38,17 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Set up Python
-      uses: actions/setup-python@v5
+    - name: Set up Go
+      uses: actions/setup-go@v5
       with:
-        python-version: "3.12"
+        go-version: "1.24"
+        cache: false
 
-    - name: Install agent-slop-guard
+    - name: Build agent-slop-guard binary
       shell: bash
-      run: python -m pip install --quiet "${{ github.action_path }}"
+      run: |
+        set -euo pipefail
+        (cd "${{ github.action_path }}" && CGO_ENABLED=0 go build -ldflags "-s -w" -o "${RUNNER_TEMP}/asg" ./cmd/asg)
 
     - name: Run Agent Slop Guard & publish Job Summary
       shell: bash
@@ -71,10 +74,10 @@ runs:
         fi
 
         # Write Markdown scorecard into GitHub Actions Job Summary
-        agent-slop-guard scan "${ARGS[@]}" --format markdown >> "${GITHUB_STEP_SUMMARY}"
+        "${RUNNER_TEMP}/asg" scan "${ARGS[@]}" --format markdown >> "${GITHUB_STEP_SUMMARY}"
 
         GATE_ARGS=("${ARGS[@]}" "--fail-on" "${INPUT_FAIL_ON}")
         if [ -n "${INPUT_MAX_SLOP}" ]; then
           GATE_ARGS+=("--max-slop-score" "${INPUT_MAX_SLOP}")
         fi
-        agent-slop-guard scan "${GATE_ARGS[@]}"
+        "${RUNNER_TEMP}/asg" scan "${GATE_ARGS[@]}"

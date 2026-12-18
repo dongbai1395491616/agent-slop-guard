@@ -1,17 +1,19 @@
 # AGENTS.md
 
-`agent-slop-guard` (`asg`) enforces deterministic anti-slop guardrails for AI coding agents.
+`agent-slop-guard` (`asg`) is a zero-dependency Go single-binary guardrail suite for AI coding agents.
 
 ## Always-On Invariants
 - Keep every source file under 800 lines and every function under 100 lines with nesting depth <= 5.
-- Never swallow exceptions silently (`ASG001`), leave placeholder stubs (`ASG002`), or leak conversational comments (`ASG003`).
-- Prefer executable unit tests and `ruff` / `asg` checks over adding prose rules to this file.
+- Never swallow errors/exceptions silently (`ASG001`), leave placeholder stubs (`ASG002`), or leak conversational comments (`ASG003`).
+- Keep `go.mod` free of unnecessary third-party dependencies and ensure `CGO_ENABLED=0` cross-compilation stays green.
+- Prefer executable Go unit tests, `go vet`, and `asg` checks over adding prose rules to this file.
 
 ## Verification Gate (Run Before Every Commit)
 ```bash
-ruff check src tests
-pytest -v
-asg scan . --fail-on low --max-slop-score 0
+test -z "$(gofmt -l .)"
+go vet ./...
+go test -race -v ./...
+go run ./cmd/asg scan . --fail-on low --max-slop-score 0
 ```
 
 ## Progressive-Disclosure Skills (Load On Demand Only)

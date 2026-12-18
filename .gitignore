@@ -1,13 +1,12 @@
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-build/
-dist/
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-coverage.xml
+# Built binaries & release artifacts
+/asg
+/agent-slop-guard
+/bin/
+/dist/
+*.exe
+*.out
+coverage.txt
+
+# OS / editor artifacts
 .DS_Store
+Thumbs.db
