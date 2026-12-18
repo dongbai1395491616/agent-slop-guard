@@ -133,7 +133,7 @@ asg init-skills --target cursor
 | :--- | :--- |
 | `restate-first` | 改多文件或复杂逻辑前，用 <=6 行复述目标、不变量边界与确定性验收判据 |
 | `de-slop-diff` | 提交前强制跑 `asg scan --diff`，清理吞异常、废话注释和重复造轮子函数 |
-| `rule-to-guardrail` | 当人类纠正 AI 错误时，把口头教训转化为单测/Lint/CI 脚本，拒绝往文档堆废话 |
+| `rule-to-guardrail` | 当人类纠正 AI 错误时，把口头教训转化为单测、Lint 规则或 CI 门禁脚本 |
 | `context-diet` | 定期给 `AGENTS.md` / `CLAUDE.md` 瘦身（控制在 16 KiB 内），拆分按需加载技能 |
 
 ### 5. 在 GitHub Actions 中作为 PR 门禁使用
@@ -182,7 +182,7 @@ jobs:
 ## 💡 设计哲学：为什么靠长篇 Prompt 治不了 AI 屎山？
 
 本项目受工程社区关于 **《All Code Is Slop (Except Mine)》** 与严谨 Agent 工程化实践的启发：
-- LLM 不是因为“笨”才写出意大利面条代码，而是因为**缺少确定性的环境反馈闭环**；
+- 减少 AI 生成代码的退化，关键在于建立**确定性的环境反馈闭环**；
 - 每往 `AGENTS.md` 追加一段软性叮嘱，都会稀释所有其他指令的权重；每把它沉淀成一条自动化检查（`asg` 规则、AST 测试、CI 门禁），你的代码库就永久免疫一类坏味道。
 - 本仓库自身在每次 CI 中都会执行自举门禁：`asg scan . --fail-on low --max-slop-score 0`，确保自身 Go 源码持续保持 **100/100 (`S+`)**。
 
